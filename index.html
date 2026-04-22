@@ -1,0 +1,1047 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>汕尾·亲子自驾 4天3夜 | 2026 五一</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #07111b;
+      --sur: #0f1e2d;
+      --sur2: #162637;
+      --line: rgba(255,255,255,0.08);
+      --txt: #dde8f3;
+      --mut: #7a90a8;
+      --acc: #00b8d9;
+      --gold: #f0c040;
+      --red: #ef5458;
+      --grn: #3ecb8a;
+      --r: 16px;
+      --max: 960px;
+    }
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{
+      font-family:"Noto Sans SC","DM Sans",system-ui,sans-serif;
+      background:var(--bg);color:var(--txt);
+      font-size:15px;line-height:1.7;overflow-x:hidden;
+    }
+    img{display:block;width:100%;object-fit:cover}
+    a{color:var(--acc);text-decoration:none}
+    h2{font-size:clamp(1.5rem,3vw,2rem);font-weight:700;letter-spacing:-0.02em;margin-bottom:6px}
+    h3{font-size:1.05rem;font-weight:700;color:var(--acc);margin:28px 0 12px}
+
+    /* ── NAV ── */
+    #site-nav{
+      position:fixed;top:0;left:0;right:0;z-index:200;
+      height:52px;display:flex;align-items:center;padding:0 20px;gap:6px;
+      background:rgba(7,17,27,.85);backdrop-filter:blur(18px);
+      border-bottom:1px solid var(--line);
+    }
+    .nav-brand{font-size:13px;font-weight:700;color:var(--acc);margin-right:10px;white-space:nowrap}
+    .nav-pills{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+    .nav-pills::-webkit-scrollbar{display:none}
+    .npill{
+      padding:5px 13px;border-radius:999px;font-size:12px;font-weight:600;
+      color:var(--mut);border:1px solid transparent;cursor:pointer;white-space:nowrap;
+      background:none;transition:all .18s;
+    }
+    .npill:hover{color:var(--txt);border-color:var(--line)}
+    .npill.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+    #nav-bar{position:absolute;bottom:0;left:0;height:2px;background:var(--acc);transition:width .12s}
+
+    /* ── HERO ── */
+    #hero{
+      position:relative;min-height:100vh;
+      display:flex;align-items:flex-end;padding-bottom:80px;overflow:hidden;
+    }
+    #hero-bg{
+      position:absolute;inset:0;
+      background-image:url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1800&q=90&auto=format');
+      background-size:cover;background-position:center;
+      transform:scale(1.04);
+      animation:heroZoom 18s ease-in-out infinite alternate;
+    }
+    @keyframes heroZoom{to{transform:scale(1)}}
+    #hero-grad{
+      position:absolute;inset:0;
+      background:linear-gradient(to top,rgba(7,17,27,.95) 0%,rgba(7,17,27,.65) 28%,rgba(7,17,27,.1) 60%,transparent 100%);
+    }
+    #hero-content{
+      position:relative;z-index:1;
+      max-width:var(--max);margin:0 auto;padding:0 24px;width:100%;
+    }
+    .hero-en{
+      font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--acc);
+      margin-bottom:12px;opacity:0;animation:fuUp .7s .2s forwards;
+    }
+    .hero-h1{
+      font-size:clamp(2.4rem,7vw,4.2rem);font-weight:700;
+      letter-spacing:-.03em;line-height:1.1;margin-bottom:14px;
+      opacity:0;animation:fuUp .7s .4s forwards;
+    }
+    .hero-h1 em{font-style:normal;color:var(--acc)}
+    .hero-desc{
+      font-size:1rem;color:rgba(221,232,243,.72);max-width:500px;margin-bottom:28px;
+      opacity:0;animation:fuUp .7s .6s forwards;
+    }
+    .hero-tags{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:32px;opacity:0;animation:fuUp .7s .8s forwards}
+    .htag{
+      background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.15);
+      backdrop-filter:blur(8px);border-radius:999px;padding:7px 16px;font-size:13px;
+    }
+    .hero-scroll{
+      font-size:12px;color:var(--mut);display:flex;align-items:center;gap:8px;
+      opacity:0;animation:fuUp .7s 1s forwards;
+    }
+    .sarr{display:inline-block;animation:bob 1.5s ease-in-out infinite}
+    @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
+    @keyframes fuUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+
+    /* ── REVEAL ── */
+    .rv{opacity:0;transform:translateY(26px);transition:opacity .65s ease,transform .65s ease}
+    .rv.vis{opacity:1;transform:none}
+    .rv-d1{transition-delay:.1s}.rv-d2{transition-delay:.2s}.rv-d3{transition-delay:.3s}
+
+    /* ── LAYOUT ── */
+    .wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+    section{padding:72px 0}
+    .sec-label{font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--acc);margin-bottom:8px}
+    .sec-sub{color:var(--mut);font-size:14px;margin-bottom:36px;margin-top:4px}
+
+    /* ── OVERVIEW STATS ── */
+    .ov-grid{
+      display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+      gap:1px;background:var(--line);border:1px solid var(--line);
+      border-radius:var(--r);overflow:hidden;margin-bottom:40px;
+    }
+    .ov-cell{background:var(--sur);padding:20px 18px}
+    .ov-lbl{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+    .ov-val{font-size:1.15rem;font-weight:700;margin-top:6px}
+
+    /* ── ROUTE MAP ── */
+    .route-box{
+      background:var(--sur);border:1px solid var(--line);
+      border-radius:var(--r);padding:20px;overflow-x:auto;
+    }
+    .route-box svg{min-width:580px;width:100%;height:auto;display:block}
+
+    /* ── OVERVIEW TIMELINE ── */
+    .ov-days{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-top:32px}
+    .ov-day{
+      background:var(--sur);border:1px solid var(--line);border-radius:var(--r);
+      padding:16px;cursor:pointer;transition:border-color .2s,background .2s;
+    }
+    .ov-day:hover{border-color:var(--acc);background:rgba(0,184,217,.05)}
+    .ov-day-tag{font-size:11px;color:var(--acc);font-weight:700;letter-spacing:.08em;margin-bottom:6px}
+    .ov-day-title{font-weight:700;font-size:14px;margin-bottom:4px}
+    .ov-day-sub{font-size:12px;color:var(--mut)}
+
+    /* ── DAY SECTIONS ── */
+    .days-wrap{display:grid;gap:100px}
+    .day-sec{}
+    .day-cover{
+      position:relative;border-radius:var(--r);overflow:hidden;
+      height:420px;margin-bottom:36px;cursor:pointer;
+    }
+    .day-cover-img{
+      width:100%;height:100%;
+      background-size:cover;background-position:center;
+      transition:transform .8s ease;
+    }
+    .day-sec:hover .day-cover-img{transform:scale(1.04)}
+    .day-cover-grad{
+      position:absolute;inset:0;
+      background:linear-gradient(to top,rgba(7,17,27,.96) 0%,rgba(7,17,27,.25) 55%,transparent 100%);
+    }
+    .day-cover-cnt{position:absolute;bottom:0;left:0;right:0;padding:28px 32px}
+    .day-num-pill{
+      display:inline-block;background:var(--acc);color:#fff;
+      font-size:11px;font-weight:700;letter-spacing:.1em;
+      padding:4px 13px;border-radius:999px;margin-bottom:10px;
+    }
+    .day-cov-h{font-size:clamp(1.4rem,3vw,1.9rem);font-weight:700;letter-spacing:-.01em}
+    .day-cov-sub{font-size:14px;color:rgba(255,255,255,.62);margin-top:5px}
+
+    /* day info strip */
+    .day-strip{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:28px}
+    .ds{
+      background:var(--sur);border:1px solid var(--line);border-radius:12px;
+      padding:12px 16px;flex:1;min-width:120px;
+    }
+    .ds-l{font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:var(--mut);margin-bottom:4px}
+    .ds-v{font-weight:600;font-size:14px}
+
+    /* schedule */
+    .sch{display:grid;gap:0}
+    .sch-row{
+      display:grid;grid-template-columns:72px 1fr;gap:14px;
+      padding:15px 0;border-bottom:1px dashed var(--line);align-items:start;
+    }
+    .sch-row:last-child{border-bottom:none}
+    .sch-t{font-size:13px;font-weight:700;color:var(--acc);font-variant-numeric:tabular-nums;padding-top:2px}
+    .sch-c{font-size:14px;color:rgba(221,232,243,.85)}
+    .sch-c strong{color:var(--txt)}
+
+    /* callout */
+    .co{border-radius:12px;padding:15px 18px;font-size:14px;margin:22px 0}
+    .co.warn{background:rgba(240,192,64,.08);border:1px solid rgba(240,192,64,.3)}
+    .co.info{background:rgba(0,184,217,.08);border:1px solid rgba(0,184,217,.3)}
+    .co.safe{background:rgba(62,203,138,.08);border:1px solid rgba(62,203,138,.3)}
+    .co-t{font-weight:700;margin-bottom:6px}
+    .co.warn .co-t{color:var(--gold)}
+    .co.info .co-t{color:var(--acc)}
+    .co.safe .co-t{color:var(--grn)}
+
+    /* tips row */
+    .tips-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:20px 0}
+    .tip-card{background:var(--sur);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+    .tip-card-h{font-size:12px;font-weight:700;color:var(--gold);margin-bottom:6px}
+    .tip-card-b{font-size:13px;color:var(--mut)}
+
+    /* kids corner */
+    .kids{background:var(--sur);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;margin-top:28px}
+    .kids-hd{
+      display:flex;align-items:center;justify-content:space-between;
+      padding:16px 20px;cursor:pointer;user-select:none;
+    }
+    .kids-hd-l{display:flex;align-items:center;gap:12px}
+    .kids-ico{
+      width:36px;height:36px;background:rgba(240,192,64,.12);
+      border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;
+    }
+    .kids-hd-t{font-weight:700;font-size:14px}
+    .kids-hd-s{font-size:12px;color:var(--mut);margin-top:2px}
+    .kids-chev{color:var(--mut);transition:transform .25s;font-size:18px}
+    .kids.open .kids-chev{transform:rotate(180deg)}
+    .kids-body{display:none;padding:16px 20px;gap:12px;grid-template-columns:1fr}
+    .kids.open .kids-body{display:grid}
+    .ki{
+      display:flex;gap:14px;padding:14px;
+      background:rgba(240,192,64,.04);
+      border-radius:12px;border:1px solid rgba(240,192,64,.1);
+      align-items:flex-start;
+    }
+    .ki-ico{font-size:22px;flex-shrink:0;margin-top:1px}
+    .ki-t{font-weight:600;font-size:14px;margin-bottom:4px}
+    .ki-d{font-size:13px;color:var(--mut)}
+    .ki-tip{font-size:13px;color:rgba(240,192,64,.9);margin-top:6px;font-style:italic}
+
+    /* action buttons */
+    .act{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+    .btn{
+      display:inline-flex;align-items:center;gap:8px;
+      padding:10px 18px;border-radius:10px;font-size:13px;font-weight:600;
+      border:1px solid transparent;text-decoration:none;transition:all .15s;
+    }
+    .btn-map{background:rgba(0,184,217,.12);border-color:rgba(0,184,217,.3);color:var(--acc)}
+    .btn-map:hover{background:rgba(0,184,217,.22);text-decoration:none}
+    .btn-bk{background:rgba(240,192,64,.1);border-color:rgba(240,192,64,.3);color:var(--gold)}
+    .btn-bk:hover{background:rgba(240,192,64,.18);text-decoration:none}
+
+    /* ── FOOD ── */
+    .food-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}
+    .food-card{background:var(--sur);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+    .food-img{height:155px;overflow:hidden}
+    .food-img img{width:100%;height:100%;transition:transform .4s}
+    .food-card:hover .food-img img{transform:scale(1.08)}
+    .food-info{padding:14px}
+    .food-name{font-weight:700;font-size:14px;margin-bottom:4px}
+    .food-desc{font-size:12px;color:var(--mut)}
+    .food-where{font-size:11px;color:var(--acc);margin-top:6px;font-weight:600}
+
+    /* ── HOTELS ── */
+    .hotel-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:16px}
+    .hcard{background:var(--sur);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+    .hcard-img{height:210px;overflow:hidden}
+    .hcard-img img{width:100%;height:100%;transition:transform .5s}
+    .hcard:hover .hcard-img img{transform:scale(1.06)}
+    .hcard-body{padding:20px}
+    .hcard-name{font-size:1rem;font-weight:700;margin-bottom:6px}
+    .hcard-desc{font-size:13px;color:var(--mut);margin-bottom:14px}
+    .hcard-price{font-size:1.2rem;font-weight:700;color:var(--acc);margin-bottom:14px}
+    .hcard-tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+    .htag2{font-size:11px;background:rgba(0,184,217,.08);border:1px solid rgba(0,184,217,.2);color:var(--acc);border-radius:6px;padding:3px 8px}
+
+    /* ── CHECKLIST ── */
+    .cl-hero{
+      background:var(--sur);border:1px solid var(--line);border-radius:var(--r);
+      padding:24px;display:flex;align-items:center;gap:24px;margin-bottom:28px;
+      flex-wrap:wrap;
+    }
+    .cl-star-big{font-size:3rem;font-weight:700;color:var(--gold);line-height:1}
+    .cl-star-lbl{font-size:13px;color:var(--mut);margin-top:4px}
+    .cl-medal{font-size:14px;color:rgba(240,192,64,.85);font-style:italic;margin-top:8px}
+    .cl-prog-wrap{flex:1;min-width:200px}
+    .cl-prog-bar-bg{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin-bottom:8px}
+    .cl-prog-bar{height:100%;background:var(--gold);border-radius:99px;transition:width .4s ease}
+    .cl-prog-lbl{font-size:12px;color:var(--mut)}
+    .cl-cats{display:grid;gap:16px}
+    .cl-cat{background:var(--sur);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+    .cl-cat-hd{padding:14px 18px;font-weight:700;font-size:14px;background:var(--sur2);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px}
+    .cl-items{}
+    .cl-item{
+      display:flex;align-items:flex-start;gap:14px;padding:13px 18px;
+      cursor:pointer;transition:background .1s;border-bottom:1px solid var(--line);
+    }
+    .cl-item:last-child{border-bottom:none}
+    .cl-item:hover{background:rgba(255,255,255,.02)}
+    .cl-cb{
+      width:22px;height:22px;border-radius:7px;border:2px solid var(--line);
+      flex-shrink:0;margin-top:1px;position:relative;transition:all .2s;
+      background:transparent;
+    }
+    .cl-item.chk .cl-cb{background:var(--gold);border-color:var(--gold)}
+    .cl-item.chk .cl-cb::after{
+      content:'';position:absolute;top:3px;left:6px;
+      width:6px;height:10px;border:2px solid #fff;
+      border-top:none;border-left:none;transform:rotate(45deg);
+    }
+    .cl-txt{font-size:14px}
+    .cl-item.chk .cl-txt{color:var(--mut);text-decoration:line-through}
+    .cl-loc{font-size:11px;color:var(--mut);margin-top:2px}
+
+    /* ── BUDGET ── */
+    .budget{background:var(--sur);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+    .brow{display:grid;grid-template-columns:1fr auto;gap:14px;padding:16px 20px;border-bottom:1px solid var(--line);align-items:center}
+    .brow:last-child{border-bottom:none}
+    .brow.tot{background:var(--sur2);font-weight:700}
+    .blbl{font-size:14px}
+    .bbar-bg{margin-top:6px;height:4px;background:var(--line);border-radius:99px;overflow:hidden}
+    .bbar{height:100%;background:var(--acc);border-radius:99px}
+    .bamt{font-size:15px;font-weight:600;white-space:nowrap}
+    .brow.tot .bamt{color:var(--gold);font-size:1.1rem}
+
+    /* ── PACKING ── */
+    .pk-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
+    .pk{background:var(--sur);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+    .pk h4{font-size:13px;font-weight:700;color:var(--acc);margin-bottom:12px;letter-spacing:.06em;text-transform:uppercase}
+    .pk ul{list-style:none;display:grid;gap:5px}
+    .pk li{font-size:13px;color:var(--mut);padding-left:14px;position:relative}
+    .pk li::before{content:'–';position:absolute;left:0;color:rgba(255,255,255,.2)}
+
+    /* ── FOOTER ── */
+    footer{border-top:1px solid var(--line);padding:32px 24px;text-align:center;color:var(--mut);font-size:13px}
+
+    /* ── RESPONSIVE ── */
+    @media(max-width:640px){
+      .day-cover{height:300px}
+      .day-cover-cnt{padding:20px}
+      .food-grid{grid-template-columns:1fr 1fr}
+      .hotel-grid{grid-template-columns:1fr}
+      .ov-days{grid-template-columns:1fr 1fr}
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════ NAV ═══════════════════════════════ -->
+<nav id="site-nav">
+  <span class="nav-brand">汕尾亲子 2026</span>
+  <div class="nav-pills">
+    <button class="npill" onclick="goto('overview')">总览</button>
+    <button class="npill" onclick="goto('day1')">DAY 1</button>
+    <button class="npill" onclick="goto('day2')">DAY 2</button>
+    <button class="npill" onclick="goto('day3')">DAY 3</button>
+    <button class="npill" onclick="goto('day4')">DAY 4</button>
+    <button class="npill" onclick="goto('food')">美食</button>
+    <button class="npill" onclick="goto('hotels')">住宿</button>
+    <button class="npill" onclick="goto('checklist')">打卡</button>
+    <button class="npill" onclick="goto('budget')">预算</button>
+  </div>
+  <div id="nav-bar"></div>
+</nav>
+
+<!-- ═══════════════════════════════ HERO ═══════════════════════════════ -->
+<section id="hero">
+  <div id="hero-bg"></div>
+  <div id="hero-grad"></div>
+  <div id="hero-content">
+    <p class="hero-en">Family Road Trip · Guangdong Shanwei · Golden Week</p>
+    <h1 class="hero-h1">汕尾·亲子自驾<br><em>4天3夜</em></h1>
+    <p class="hero-desc">2026年5月2日 — 5月5日 · 深圳出发 · 5组家庭20人 · 幼儿园到小学六年级 · 5台车自驾组队</p>
+    <div class="hero-tags">
+      <span class="htag">海滩 · 戏水 · 挖沙</span>
+      <span class="htag">海鲜大排档</span>
+      <span class="htag">红色研学</span>
+      <span class="htag">¥500–600 / 晚</span>
+    </div>
+    <div class="hero-scroll">向下滚动探索行程 <span class="sarr">↓</span></div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════ OVERVIEW ═══════════════════════════════ -->
+<section id="overview">
+  <div class="wrap">
+    <p class="sec-label rv">Journey Overview</p>
+    <h2 class="rv">全程行程一览</h2>
+    <p class="sec-sub rv">4天3夜 · 深圳↔汕尾约200km · 海滩为主线 · 兼顾幼儿节奏</p>
+
+    <div class="ov-grid rv">
+      <div class="ov-cell"><div class="ov-lbl">出发地</div><div class="ov-val">深圳</div></div>
+      <div class="ov-cell"><div class="ov-lbl">单程距离</div><div class="ov-val">约 200 km</div></div>
+      <div class="ov-cell"><div class="ov-lbl">单程耗时</div><div class="ov-val">2 – 2.5 h</div></div>
+      <div class="ov-cell"><div class="ov-lbl">车队规模</div><div class="ov-val">5 台车</div></div>
+      <div class="ov-cell"><div class="ov-lbl">出行人数</div><div class="ov-val">20 人</div></div>
+      <div class="ov-cell"><div class="ov-lbl">住宿预算</div><div class="ov-val">¥500–600/晚</div></div>
+    </div>
+
+    <div class="route-box rv">
+      <svg viewBox="0 0 800 200" xmlns="http://www.w3.org/2000/svg" aria-label="汕尾自驾路线示意">
+        <defs>
+          <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#0d2540"/>
+            <stop offset="100%" stop-color="#07111b"/>
+          </linearGradient>
+        </defs>
+        <rect width="800" height="200" fill="#07111b"/>
+        <!-- ocean hint -->
+        <ellipse cx="580" cy="195" rx="300" ry="55" fill="url(#sea)" opacity=".9"/>
+        <!-- road line -->
+        <path d="M80 120 C200 100 330 130 480 105 S640 80 720 115"
+          stroke="#00b8d9" stroke-width="2.5" fill="none" stroke-dasharray="8 4" stroke-linecap="round"/>
+        <!-- Shenzhen -->
+        <circle cx="80" cy="120" r="10" fill="#00b8d9"/>
+        <text x="80" y="145" text-anchor="middle" fill="#7a90a8" font-size="11" font-family="Noto Sans SC,sans-serif">深圳</text>
+        <text x="80" y="157" text-anchor="middle" fill="#7a90a8" font-size="10" font-family="Noto Sans SC,sans-serif">出发</text>
+        <!-- Shanwei city -->
+        <circle cx="480" cy="105" r="9" fill="#3ecb8a"/>
+        <text x="480" y="92" text-anchor="middle" fill="#e2eaf4" font-size="12" font-family="Noto Sans SC,sans-serif">汕尾城区</text>
+        <text x="480" y="78" text-anchor="middle" fill="#7a90a8" font-size="10" font-family="Noto Sans SC,sans-serif">DAY1 · 玄武山 · 凤山</text>
+        <!-- Jintanwan -->
+        <circle cx="580" cy="90" r="8" fill="#f0c040"/>
+        <text x="580" y="76" text-anchor="middle" fill="#e2eaf4" font-size="11" font-family="Noto Sans SC,sans-serif">金町湾</text>
+        <text x="580" y="62" text-anchor="middle" fill="#7a90a8" font-size="10" font-family="Noto Sans SC,sans-serif">DAY2 · 海滩</text>
+        <!-- Honghai -->
+        <circle cx="680" cy="115" r="8" fill="#ef5458"/>
+        <text x="700" y="108" fill="#e2eaf4" font-size="11" font-family="Noto Sans SC,sans-serif">红海湾</text>
+        <text x="700" y="120" fill="#7a90a8" font-size="10" font-family="Noto Sans SC,sans-serif">遮浪 · 灯塔</text>
+        <!-- Haifeng -->
+        <circle cx="530" cy="68" r="7" fill="#c27aff"/>
+        <text x="530" y="55" text-anchor="middle" fill="#e2eaf4" font-size="11" font-family="Noto Sans SC,sans-serif">海丰</text>
+        <text x="530" y="43" text-anchor="middle" fill="#7a90a8" font-size="10" font-family="Noto Sans SC,sans-serif">DAY3 · 红色研学</text>
+        <!-- branch to Haifeng -->
+        <line x1="480" y1="105" x2="530" y2="68" stroke="#c27aff" stroke-width="1.5" stroke-dasharray="5 3"/>
+        <!-- N marker -->
+        <text x="740" y="30" fill="#7a90a8" font-size="12" font-family="DM Sans,sans-serif" font-weight="700">N↑</text>
+        <!-- legend -->
+        <circle cx="30" cy="175" r="5" fill="#00b8d9"/>
+        <text x="42" y="179" fill="#7a90a8" font-size="10" font-family="Noto Sans SC,sans-serif">城区</text>
+        <circle cx="90" cy="175" r="5" fill="#f0c040"/>
+        <text x="102" y="179" fill="#7a90a8" font-size="10" font-family="Noto Sans SC,sans-serif">海滩</text>
+        <circle cx="150" cy="175" r="5" fill="#ef5458"/>
+        <text x="162" y="179" fill="#7a90a8" font-size="10" font-family="Noto Sans SC,sans-serif">景区</text>
+        <circle cx="210" cy="175" r="5" fill="#c27aff"/>
+        <text x="222" y="179" fill="#7a90a8" font-size="10" font-family="Noto Sans SC,sans-serif">人文</text>
+      </svg>
+    </div>
+
+    <div class="ov-days">
+      <div class="ov-day rv rv-d1" onclick="goto('day1')">
+        <div class="ov-day-tag">DAY 1 · 5月2日</div>
+        <div class="ov-day-title">抵达 · 城区探味</div>
+        <div class="ov-day-sub">玄武山 · 凤山妈祖 · 夜市小吃</div>
+      </div>
+      <div class="ov-day rv rv-d2" onclick="goto('day2')">
+        <div class="ov-day-tag">DAY 2 · 5月3日</div>
+        <div class="ov-day-title">海滩嗨玩全天</div>
+        <div class="ov-day-sub">金町湾 · 红海湾 · 海鲜大排档</div>
+      </div>
+      <div class="ov-day rv rv-d2" onclick="goto('day3')">
+        <div class="ov-day-tag">DAY 3 · 5月4日</div>
+        <div class="ov-day-title">海丰人文 · 游船</div>
+        <div class="ov-day-sub">彭湃故居 · 红宫红场 · 品清湖</div>
+      </div>
+      <div class="ov-day rv rv-d3" onclick="goto('day4')">
+        <div class="ov-day-tag">DAY 4 · 5月5日</div>
+        <div class="ov-day-title">特产 · 返深</div>
+        <div class="ov-day-sub">早茶 · 干货市场 · 告别午餐</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════ DAY 1 ═══════════════════════════════ -->
+<section id="day1">
+  <div class="wrap">
+    <div class="day-sec">
+      <div class="day-cover rv">
+        <div class="day-cover-img" style="background-image:url('https://images.unsplash.com/photo-1548013146-72479768bada?w=1400&q=85&auto=format')"></div>
+        <div class="day-cover-grad"></div>
+        <div class="day-cover-cnt">
+          <div class="day-num-pill">DAY 1 · May 2</div>
+          <div class="day-cov-h">抵达汕尾 · 城区探味</div>
+          <div class="day-cov-sub">深圳出发 → 玄武山 → 凤山妈祖 → 夜市美食</div>
+        </div>
+      </div>
+
+      <div class="day-strip rv">
+        <div class="ds"><div class="ds-l">天气</div><div class="ds-v">25–30°C · 多云间晴</div></div>
+        <div class="ds"><div class="ds-l">穿搭</div><div class="ds-v">透气短袖 + 防晒帽</div></div>
+        <div class="ds"><div class="ds-l">景点</div><div class="ds-v">玄武山 / 凤山祖庙</div></div>
+        <div class="ds"><div class="ds-l">门票</div><div class="ds-v">玄武山约 ¥20–40</div></div>
+      </div>
+
+      <div class="sch rv">
+        <div class="sch-row"><div class="sch-t">07:00</div><div class="sch-c">5辆车深圳出发，建议比计划再提早30分钟；微信群开启共享实时位置。</div></div>
+        <div class="sch-row"><div class="sch-t">07:30</div><div class="sch-c">上 <strong>G15 沈海高速</strong>，全程约200km，预计2–2.5小时。沿途每1.5小时服务区统一停车。</div></div>
+        <div class="sch-row"><div class="sch-t">09:30</div><div class="sch-c">抵达汕尾，<strong>办理入住</strong>（先放行李），让幼儿活动放松，避免长时间憋车后情绪差。</div></div>
+        <div class="sch-row"><div class="sch-t">10:30</div><div class="sch-c"><strong>玄武山旅游区</strong>——香火古寺、榕树成荫，台阶缓平适合带幼儿，游览约1.5小时。</div></div>
+        <div class="sch-row"><div class="sch-t">12:30</div><div class="sch-c">午餐：<strong>鱼丸汤 + 菜粿 + 猪脚饭</strong>，儿童口味友好，附近小馆均有。</div></div>
+        <div class="sch-row"><div class="sch-t">14:00</div><div class="sch-c"><strong>必须午休</strong>——幼儿睡1小时；小学生泳池或酒店房间自由活动；大人整理下午物资。</div></div>
+        <div class="sch-row"><div class="sch-t">16:30</div><div class="sch-c"><strong>凤山妈祖景区</strong>——妈祖像+海湾全景，免费开放，拍照出片，傍晚光线最佳。</div></div>
+        <div class="sch-row"><div class="sch-t">18:30</div><div class="sch-c"><strong>二马路美食夜市</strong>——马蹄粿、水晶包、腐乳饼、猪肠碌，带小孩扫街，给幼儿少量预算自选。</div></div>
+        <div class="sch-row"><div class="sch-t">20:30</div><div class="sch-c">返回酒店，早些休息为次日海滩全天储备体力。</div></div>
+      </div>
+
+      <div class="co warn rv">
+        <div class="co-t">⚠ 五一出行提示</div>
+        G15沈海高速5月2日早晨预计拥堵，建议7点前出发。5辆车走同一路线时，用高德导航"车队出行"功能，避免走错分叉后需调头。
+      </div>
+
+      <div class="tips-row rv">
+        <div class="tip-card">
+          <div class="tip-card-h">5车停车策略</div>
+          <div class="tip-card-b">热门景区停车位有限，派1辆先到占位，其余在附近临停等群通知；避免5辆同时找位浪费时间。</div>
+        </div>
+        <div class="tip-card">
+          <div class="tip-card-h">孩子防走失</div>
+          <div class="tip-card-b">景区+夜市人多，幼儿衣服内侧贴防水标签写家长手机号，或套儿童防走失手腕带。</div>
+        </div>
+        <div class="tip-card">
+          <div class="tip-card-h">优化方案</div>
+          <div class="tip-card-b">若抵达后孩子已疲惫，玄武山可推迟到DAY4上午，首日改为「酒店泳池+夜市」，降低首日强度。</div>
+        </div>
+      </div>
+
+      <div class="kids rv">
+        <div class="kids-hd" onclick="toggleKids(this)">
+          <div class="kids-hd-l">
+            <div class="kids-ico">👧</div>
+            <div><div class="kids-hd-t">宝贝专属 · DAY 1</div><div class="kids-hd-s">点击展开幼儿/小学生专属玩法</div></div>
+          </div>
+          <div class="kids-chev">▼</div>
+        </div>
+        <div class="kids-body">
+          <div class="ki"><div class="ki-ico">⛵</div><div><div class="ki-t">凤山广场数渔船</div><div class="ki-d">俯瞰品清湖，让6年级孩子数海面上有几艘渔船，第一个数完说出答案赢小奖励。</div><div class="ki-tip">💡 提前告诉他们：汕尾是著名渔港城市，这些船每天出海捕鱼。</div></div></div>
+          <div class="ki"><div class="ki-ico">🍡</div><div><div class="ki-t">夜市给幼儿"小小掌柜"任务</div><div class="ki-d">给幼儿20元，让他们自己选一种粿或小吃付款，建立参与感，这顿他们一定吃得特别香。</div><div class="ki-tip">💡 幼儿对于自己做决定的事情记忆最深刻。</div></div></div>
+          <div class="ki"><div class="ki-ico">🌊</div><div><div class="ki-t">在汕尾找"海"游戏</div><div class="ki-d">全天看到海的次数由孩子负责计数，晚饭时公布答案——培养空间感知和参与感。</div></div></div>
+        </div>
+      </div>
+
+      <div class="act rv">
+        <a class="btn btn-map" href="https://uri.amap.com/marker?position=115.6447,22.9640&name=玄武山旅游区（陆丰）" target="_blank" rel="noopener">高德 · 玄武山 · 精确位置</a>
+        <a class="btn btn-map" href="https://uri.amap.com/marker?position=115.3748,22.7714&name=凤山妈祖景区" target="_blank" rel="noopener">高德 · 凤山妈祖 · 精确位置</a>
+        <a class="btn btn-map" href="https://uri.amap.com/marker?position=115.3692,22.7830&name=二马路美食夜市" target="_blank" rel="noopener">高德 · 二马路夜市</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════ DAY 2 ═══════════════════════════════ -->
+<section id="day2" style="padding-top:0">
+  <div class="wrap">
+    <div class="day-sec">
+      <div class="day-cover rv">
+        <div class="day-cover-img" style="background-image:url('https://images.unsplash.com/photo-1510414842594-a61c69b5ae57?w=1400&q=85&auto=format')"></div>
+        <div class="day-cover-grad"></div>
+        <div class="day-cover-cnt">
+          <div class="day-num-pill">DAY 2 · May 3</div>
+          <div class="day-cov-h">海滩嗨玩主场日</div>
+          <div class="day-cov-sub">金町湾 · 红海湾 · 遮浪半岛 · 海鲜大排档</div>
+        </div>
+      </div>
+
+      <div class="day-strip rv">
+        <div class="ds"><div class="ds-l">天气</div><div class="ds-v">28–33°C · 晴 · UV极强</div></div>
+        <div class="ds"><div class="ds-l">穿搭</div><div class="ds-v">泳衣 + 防晒衣 + 沙滩鞋</div></div>
+        <div class="ds"><div class="ds-l">核心</div><div class="ds-v">金町湾 · 红海湾</div></div>
+        <div class="ds"><div class="ds-l">安全</div><div class="ds-v">全程家长陪同入水</div></div>
+      </div>
+
+      <div class="co info rv">
+        <div class="co-t">防晒必读</div>
+        5月汕尾紫外线达UV 8–10级（极强），出发前<strong>30分钟</strong>涂好SPF50+ PA++++防晒；幼儿建议穿长袖防晒泳衣而非单靠防晒霜；遮阳帽全天佩戴。
+      </div>
+
+      <div class="sch rv">
+        <div class="sch-row"><div class="sch-t">07:30</div><div class="sch-c">酒店早餐，<strong>出门前30分钟涂防晒</strong>；沙滩装备装车（铲子、桶、浮板、换洗衣物）。</div></div>
+        <div class="sch-row"><div class="sch-t">09:00</div><div class="sch-c"><strong>保利金町湾海滩</strong>——上午水温舒适、人流相对少，幼儿在浅水区挖沙，大孩子游泳冲浪。全程家长陪同，不野泳。</div></div>
+        <div class="sch-row"><div class="sch-t">12:00</div><div class="sch-c">海边午餐——海鲜烧烤/海边排档，孩子最爱露天烟火气，新鲜生蚝、白灼虾。<br><span style="color:var(--red);font-size:13px">⚠ 幼儿不建议吃生腌类（血蛤等），吃熟食更安全。</span></div></div>
+        <div class="sch-row"><div class="sch-t">13:30</div><div class="sch-c"><strong>午休（硬性要求）</strong>——幼儿回酒店/车内睡1小时；小学生可继续沙滩玩但须大人守护。</div></div>
+        <div class="sch-row"><div class="sch-t">15:30</div><div class="sch-c"><strong>遮浪半岛 / 红海湾</strong>——"两海夹一山"奇景，灯塔打卡，海风大，幼儿注意防晒防风。</div></div>
+        <div class="sch-row"><div class="sch-t">17:00</div><div class="sch-c">观赏<strong>风筝冲浪</strong>（遮浪国际赛场）——免费观看，视觉震撼，六年级孩子会非常感兴趣。</div></div>
+        <div class="sch-row"><div class="sch-t">18:30</div><div class="sch-c"><strong>海鲜大排档</strong>（捷胜/遮浪附近）——生蚝、濑尿虾、沙虫、炒薄壳，提前电话预订20人大桌。</div></div>
+      </div>
+
+      <div class="tips-row rv">
+        <div class="tip-card">
+          <div class="tip-card-h">停车攻略</div>
+          <div class="tip-card-b">金町湾五一停车位极紧，派最早的车提前20分钟去占位，其他车在入口路边等候信号。</div>
+        </div>
+        <div class="tip-card">
+          <div class="tip-card-h">防晒三件套</div>
+          <div class="tip-card-b">防晒霜（每2小时补涂）+ 遮阳帽 + 防晒衣，优先级依次降低，三者叠用最佳。</div>
+        </div>
+        <div class="tip-card">
+          <div class="tip-card-h">优化建议</div>
+          <div class="tip-card-b">若孩子在金町湾玩得很尽兴，可砍掉遮浪，整天留在金町湾——"孩子开心"优先级高于「打卡完整」。</div>
+        </div>
+      </div>
+
+      <div class="kids rv">
+        <div class="kids-hd" onclick="toggleKids(this)">
+          <div class="kids-hd-l">
+            <div class="kids-ico">🏖️</div>
+            <div><div class="kids-hd-t">宝贝专属 · DAY 2 ⭐全程最嗨</div><div class="kids-hd-s">点击展开</div></div>
+          </div>
+          <div class="kids-chev">▼</div>
+        </div>
+        <div class="kids-body">
+          <div class="ki"><div class="ki-ico">🐚</div><div><div class="ki-t">贝壳颜色大收集</div><div class="ki-d">每人找5种不同颜色的贝壳或石头，放入小袋保存，带回家做纪念。幼儿最爱这个任务。</div><div class="ki-tip">💡 出发前准备好小布袋，让孩子背着装「宝贝」，一路都有盼头。</div></div></div>
+          <div class="ki"><div class="ki-ico">🏰</div><div><div class="ki-t">沙堡大赛</div><div class="ki-d">5家孩子分组建沙堡，家长做评委，最后评出「最高」「最圆」「最像城堡」三个奖项，人人有奖。</div><div class="ki-tip">💡 比赛性质让孩子专注投入，能玩1–2小时不闹事。</div></div></div>
+          <div class="ki"><div class="ki-ico">🦞</div><div><div class="ki-t">认识海鲜名字</div><div class="ki-d">海鲜排档点菜时让六年级孩子充当「小主播」，对着每道菜说名字和吃法，幼儿跟着学，建立食物认知。</div></div></div>
+          <div class="ki"><div class="ki-ico">🪁</div><div><div class="ki-t">看风筝冲浪——说出"我的感受"</div><div class="ki-d">看完冲浪让每个孩子说一句话描述感受，大孩子写进旅行日记，幼儿口头说即可。</div><div class="ki-tip">💡 培养语言表达能力，比拍100张照片更有意义。</div></div></div>
+        </div>
+      </div>
+
+      <div class="act rv">
+        <a class="btn btn-map" href="https://uri.amap.com/marker?position=115.5467,22.7375&name=金町湾海滩" target="_blank" rel="noopener">高德 · 金町湾 · 精确位置</a>
+        <a class="btn btn-map" href="https://uri.amap.com/marker?position=115.6089,22.6915&name=遮浪半岛红海湾景区" target="_blank" rel="noopener">高德 · 遮浪半岛 · 精确位置</a>
+        <a class="btn btn-bk" href="https://you.ctrip.com/search?searchType=ticket&keyword=汕尾红海湾" target="_blank" rel="noopener">携程 · 搜景区门票</a>
+        <a class="btn btn-bk" href="https://www.meituan.com/search/?q=汕尾红海湾景区门票" target="_blank" rel="noopener">美团 · 搜景区门票</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════ DAY 3 ═══════════════════════════════ -->
+<section id="day3" style="padding-top:0">
+  <div class="wrap">
+    <div class="day-sec">
+      <div class="day-cover rv">
+        <div class="day-cover-img" style="background-image:url('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=1400&q=85&auto=format')"></div>
+        <div class="day-cover-grad"></div>
+        <div class="day-cover-cnt">
+          <div class="day-num-pill">DAY 3 · May 4</div>
+          <div class="day-cov-h">海丰人文 · 品清湖游船</div>
+          <div class="day-cov-sub">彭湃故居 · 红宫红场 · 菜茶体验 · 游船红树林</div>
+        </div>
+      </div>
+
+      <div class="day-strip rv">
+        <div class="ds"><div class="ds-l">天气</div><div class="ds-v">27–32°C · 晴间多云</div></div>
+        <div class="ds"><div class="ds-l">穿搭</div><div class="ds-v">轻便运动装 · 舒适鞋</div></div>
+        <div class="ds"><div class="ds-l">里程</div><div class="ds-v">城区↔海丰约40km</div></div>
+        <div class="ds"><div class="ds-l">门票</div><div class="ds-v">红宫红场免费</div></div>
+      </div>
+
+      <div class="sch rv">
+        <div class="sch-row"><div class="sch-t">08:30</div><div class="sch-c">5车出发前往<strong>海丰县城</strong>（约40分钟），建议8:30前出发，节假日路口偶有拥堵。</div></div>
+        <div class="sch-row"><div class="sch-t">09:30</div><div class="sch-c"><strong>彭湃故居 + 红宫红场</strong>——全免费，六年级孩子已有历史课认知，幼儿感受氛围即可，游览约1.5小时。</div></div>
+        <div class="sch-row"><div class="sch-t">11:30</div><div class="sch-c"><strong>菜茶（咸茶/擂茶）体验</strong>——海丰特色，现场搅茶亲子互动，六年级孩子可以亲手打茶，记忆深刻。</div></div>
+        <div class="sch-row"><div class="sch-t">12:30</div><div class="sch-c">海丰午餐：<strong>炒粿条 · 沙锅粥 · 牛肉粿</strong>，口味清淡，幼儿喜欢。</div></div>
+        <div class="sch-row"><div class="sch-t">14:00</div><div class="sch-c">返回汕尾城区（视孩子状态），备选：<strong>海丰莲花山</strong>轻度游览（茶园风光）。</div></div>
+        <div class="sch-row"><div class="sch-t">15:30</div><div class="sch-c"><strong>品清湖游船</strong>——穿越红树林、观察候鸟，小船摇晃幼儿兴奋，约1.5小时，注意给孩子穿救生衣。</div></div>
+        <div class="sch-row"><div class="sch-t">18:30</div><div class="sch-c">晚餐轻松收尾，早点休息为次日返深储备体力。</div></div>
+      </div>
+
+      <div class="co safe rv">
+        <div class="co-t">优化建议 · 天气炎热备选方案</div>
+        若当天气温超过35°C，砍掉莲花山户外环节，改为「博物馆室内参观」或回酒店泳池下午场，幼儿情绪会好很多；景点数量不重要，孩子全程高兴才是成功。
+      </div>
+
+      <div class="kids rv">
+        <div class="kids-hd" onclick="toggleKids(this)">
+          <div class="kids-hd-l">
+            <div class="kids-ico">🏛️</div>
+            <div><div class="kids-hd-t">宝贝专属 · DAY 3</div><div class="kids-hd-s">人文+自然，分年龄设计</div></div>
+          </div>
+          <div class="kids-chev">▼</div>
+        </div>
+        <div class="kids-body">
+          <div class="ki"><div class="ki-ico">📖</div><div><div class="ki-t">红宫红场「小记者」任务（六年级）</div><div class="ki-d">事先准备3个问题（如"彭湃是做什么的？""红场有多大？"），现场自己找答案，晚上分享给家人。</div><div class="ki-tip">💡 主动发现 > 被动讲解，孩子记忆留存率高3倍。</div></div></div>
+          <div class="ki"><div class="ki-ico">🍃</div><div><div class="ki-t">找3种不同形状的叶子（幼儿）</div><div class="ki-d">发给幼儿小袋，在故居庭院内找叶子：圆的、长的、有锯齿的各一片，带回去夹进书里做书签。</div></div></div>
+          <div class="ki"><div class="ki-ico">🦜</div><div><div class="ki-t">游船时认识一种水鸟</div><div class="ki-d">品清湖常见白鹭、翠鸟，让孩子用手指出，家长告诉名字并解释为什么这里有这么多鸟。</div><div class="ki-tip">💡 提前下载"形色"或"懂鸟"App，扫描识别鸟类，孩子会惊喜。</div></div></div>
+        </div>
+      </div>
+
+      <div class="act rv">
+        <a class="btn btn-map" href="https://uri.amap.com/marker?position=115.3219,22.9672&name=彭湃故居" target="_blank" rel="noopener">高德 · 彭湃故居 · 精确位置</a>
+        <a class="btn btn-map" href="https://uri.amap.com/marker?position=115.3208,22.9658&name=红宫红场旧址纪念馆" target="_blank" rel="noopener">高德 · 红宫红场 · 精确位置</a>
+        <a class="btn btn-map" href="https://uri.amap.com/marker?position=115.3600,22.7750&name=品清湖游船码头" target="_blank" rel="noopener">高德 · 品清湖游船码头</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════ DAY 4 ═══════════════════════════════ -->
+<section id="day4" style="padding-top:0">
+  <div class="wrap">
+    <div class="day-sec">
+      <div class="day-cover rv">
+        <div class="day-cover-img" style="background-image:url('https://images.unsplash.com/photo-1476041800959-2f6bb412c8ce?w=1400&q=85&auto=format')"></div>
+        <div class="day-cover-grad"></div>
+        <div class="day-cover-cnt">
+          <div class="day-num-pill">DAY 4 · May 5</div>
+          <div class="day-cov-h">伴手礼 · 告别 · 返深</div>
+          <div class="day-cov-sub">早茶 · 特产市场 · 错峰返程</div>
+        </div>
+      </div>
+
+      <div class="day-strip rv">
+        <div class="ds"><div class="ds-l">天气</div><div class="ds-v">27–32°C · 晴</div></div>
+        <div class="ds"><div class="ds-l">重点</div><div class="ds-v">特产采购</div></div>
+        <div class="ds"><div class="ds-l">返程</div><div class="ds-v">13:00 或 17:00后</div></div>
+        <div class="ds"><div class="ds-l">注意</div><div class="ds-v">节后高速高峰</div></div>
+      </div>
+
+      <div class="sch rv">
+        <div class="sch-row"><div class="sch-t">07:30</div><div class="sch-c">最后一顿汕尾早茶：<strong>肠粉 + 马蹄粿 + 腐乳饼</strong>，慢慢吃，仪式感满分。</div></div>
+        <div class="sch-row"><div class="sch-t">09:00</div><div class="sch-c"><strong>特产市场</strong>——烟熏鸭、马鲛鱼丸（冷链装）、干货海产、腐乳；注意易腐品控量。</div></div>
+        <div class="sch-row"><div class="sch-t">11:00</div><div class="sch-c">自由时间：可补打昨天没去的景点，或酒店泳池最后再玩一波。</div></div>
+        <div class="sch-row"><div class="sch-t">12:00</div><div class="sch-c"><strong>告别午餐</strong>——5家人最后一顿聚餐，拍全家福。</div></div>
+        <div class="sch-row"><div class="sch-t">13:00</div><div class="sch-c"><strong>方案A · 13:00出发</strong>——此时高速相对顺畅，预计15:30前到深圳；实时查高德导航选路。</div></div>
+        <div class="sch-row"><div class="sch-t">17:30</div><div class="sch-c"><strong>方案B · 17:30出发</strong>——等过高峰期，夜间行车约2.5小时，20:00前到深圳，完全避开拥堵。</div></div>
+      </div>
+
+      <div class="co warn rv">
+        <div class="co-t">⚠ 5月5日返程高速预警</div>
+        节后返深流量极大，G15沈海高速14:00–18:00为最堵时段。5辆车强烈建议<strong>同步出发</strong>，互相照应；若堵车严重，可临时改走<strong>G78汕昆高速+G4京港澳辅道</strong>绕行。
+      </div>
+
+      <div class="act rv">
+        <a class="btn btn-map" href="https://uri.amap.com/navigation?from=115.3750,22.7780,汕尾出发点&to=114.0579,22.5431,深圳市中心&mode=car&policy=1" target="_blank" rel="noopener">高德 · 一键导航返深（坐标直达）</a>
+        <a class="btn btn-map" href="https://uri.amap.com/marker?position=115.3692,22.7800&name=汕尾海产特产市场" target="_blank" rel="noopener">高德 · 特产市场位置</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════ FOOD ═══════════════════════════════ -->
+<section id="food">
+  <div class="wrap">
+    <p class="sec-label rv">Must Eat · 汕尾美食</p>
+    <h2 class="rv">必吃清单</h2>
+    <p class="sec-sub rv">汕尾兼具潮汕 · 客家 · 疍家饮食文化，海鲜、粿类、小吃三线并进</p>
+
+    <div class="food-grid">
+      <div class="food-card rv rv-d1">
+        <div class="food-img"><img src="https://images.unsplash.com/photo-1569050467447-ce54b3bbc37d?w=600&q=80&auto=format" alt="鱼丸汤" loading="lazy"/></div>
+        <div class="food-info"><div class="food-name">鱼丸汤</div><div class="food-desc">现打鱼丸弹牙鲜甜，汤底清澈，幼儿最爱</div><div class="food-where">大街小巷均有 · DAY 1</div></div>
+      </div>
+      <div class="food-card rv rv-d1">
+        <div class="food-img"><img src="https://images.unsplash.com/photo-1563245372-f21724e3856d?w=600&q=80&auto=format" alt="马蹄粿" loading="lazy"/></div>
+        <div class="food-info"><div class="food-name">马蹄粿 · 菜粿</div><div class="food-desc">软糯香甜，汕尾早市必点，儿童口感友好</div><div class="food-where">早市摊 / 夜市 · DAY 1</div></div>
+      </div>
+      <div class="food-card rv rv-d2">
+        <div class="food-img"><img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=600&q=80&auto=format" alt="海鲜" loading="lazy"/></div>
+        <div class="food-info"><div class="food-name">生猛海鲜</div><div class="food-desc">生蚝、濑尿虾、沙虫、血蛤，海边排档最新鲜</div><div class="food-where">捷胜 / 遮浪大排档 · DAY 2</div></div>
+      </div>
+      <div class="food-card rv rv-d2">
+        <div class="food-img"><img src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=600&q=80&auto=format" alt="烧烤" loading="lazy"/></div>
+        <div class="food-info"><div class="food-name">炭烤海产</div><div class="food-desc">现烤生蚝配蒜蓉粉丝，海边吃格外香</div><div class="food-where">金町湾海边烧烤 · DAY 2</div></div>
+      </div>
+      <div class="food-card rv rv-d3">
+        <div class="food-img"><img src="https://images.unsplash.com/photo-1547592180-85f173990554?w=600&q=80&auto=format" alt="菜茶" loading="lazy"/></div>
+        <div class="food-info"><div class="food-name">菜茶（咸茶）</div><div class="food-desc">海丰客家特色，现场打茶体验，大孩子亲手操作</div><div class="food-where">海丰县城茶馆 · DAY 3</div></div>
+      </div>
+      <div class="food-card rv rv-d3">
+        <div class="food-img"><img src="https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=600&q=80&auto=format" alt="猪脚饭" loading="lazy"/></div>
+        <div class="food-info"><div class="food-name">猪脚饭 · 烟熏鸭</div><div class="food-desc">猪脚Q弹入味，烟熏鸭是带回家的最佳伴手礼</div><div class="food-where">海城小馆 · DAY 4特产</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════ HOTELS ═══════════════════════════════ -->
+<section id="hotels" style="padding-top:0">
+  <div class="wrap">
+    <p class="sec-label rv">Where to Stay · 住宿推荐</p>
+    <h2 class="rv">住宿方案</h2>
+    <p class="sec-sub rv">五一期间务必本周内预订 · 5家优选同一酒店相邻房间</p>
+
+    <div class="hotel-grid">
+      <div class="hcard rv rv-d1">
+        <div class="hcard-img"><img src="https://images.unsplash.com/photo-1590490360182-c33d57733427?w=800&q=80&auto=format" alt="海景酒店" loading="lazy"/></div>
+        <div class="hcard-body">
+          <div class="hcard-name">红海湾 · 海景度假酒店</div>
+          <div class="hcard-desc">紧邻沙滩，自带泳池和儿童游乐区，5辆车停车充裕，适合整团共住。</div>
+          <div class="hcard-price">约 ¥500–650 / 晚</div>
+          <div class="hcard-tags"><span class="htag2">泳池</span><span class="htag2">沙滩直达</span><span class="htag2">停车充裕</span><span class="htag2">亲子设施</span></div>
+          <div class="act">
+            <a class="btn btn-bk" href="https://hotel.qunar.com/city/shanwei/dt-2026-05-02/nt-2026-05-05/" target="_blank" rel="noopener">去哪儿 · 汕尾酒店（5/2–5/5）</a>
+            <a class="btn btn-map" href="https://www.amap.com/search?query=红海湾亲子酒店&city=441500" target="_blank" rel="noopener">高德 · 搜红海湾酒店</a>
+          </div>
+        </div>
+      </div>
+      <div class="hcard rv rv-d2">
+        <div class="hcard-img"><img src="https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=800&q=80&auto=format" alt="品牌酒店" loading="lazy"/></div>
+        <div class="hcard-body">
+          <div class="hcard-name">汕尾市区 · 全季 / 亚朵</div>
+          <div class="hcard-desc">设施稳定，早餐品质好，距玄武山和夜市近，适合以城区为中心的行程。</div>
+          <div class="hcard-price">约 ¥450–580 / 晚</div>
+          <div class="hcard-tags"><span class="htag2">早餐稳定</span><span class="htag2">城区中心</span><span class="htag2">品牌保障</span></div>
+          <div class="act">
+            <a class="btn btn-bk" href="https://hotel.qunar.com/city/shanwei/dt-2026-05-02/nt-2026-05-05/" target="_blank" rel="noopener">去哪儿 · 汕尾酒店（5/2–5/5）</a>
+            <a class="btn btn-map" href="https://www.amap.com/search?query=汕尾市区亲子酒店&city=441500" target="_blank" rel="noopener">高德 · 搜市区酒店</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════ CHECKLIST ═══════════════════════════════ -->
+<section id="checklist">
+  <div class="wrap">
+    <p class="sec-label rv">Kids Challenge · 亲子打卡</p>
+    <h2 class="rv">小小探险家打卡清单</h2>
+    <p class="sec-sub rv">完成一项集一颗星 · 集满 15 颗 = 汕尾小小探险家勋章</p>
+
+    <div class="cl-hero rv">
+      <div>
+        <div class="cl-star-big" id="star-num">0</div>
+        <div class="cl-star-lbl">颗星</div>
+        <div class="cl-medal" id="medal-txt">继续加油，探险刚开始！</div>
+      </div>
+      <div class="cl-prog-wrap">
+        <div class="cl-prog-bar-bg"><div class="cl-prog-bar" id="prog-bar" style="width:0%"></div></div>
+        <div class="cl-prog-lbl" id="prog-lbl">0 / 20 项已完成</div>
+      </div>
+    </div>
+
+    <div class="cl-cats" id="cl-root"></div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════ BUDGET ═══════════════════════════════ -->
+<section id="budget" style="padding-top:0">
+  <div class="wrap">
+    <p class="sec-label rv">Budget · 费用参考</p>
+    <h2 class="rv">预算粗估（每组家庭4人）</h2>
+    <p class="sec-sub rv">仅供参考 · 以实际消费为准 · 五一期间住宿酒店价可能高于平时</p>
+
+    <div class="budget rv">
+      <div class="brow"><div class="blbl">油费（深圳往返+市内约500km）<div class="bbar-bg"><div class="bbar" style="width:22%"></div></div></div><div class="bamt">¥300–400</div></div>
+      <div class="brow"><div class="blbl">高速过路费（往返）<div class="bbar-bg"><div class="bbar" style="width:12%"></div></div></div><div class="bamt">¥150–200</div></div>
+      <div class="brow"><div class="blbl">住宿（3晚 × ¥550）<div class="bbar-bg"><div class="bbar" style="width:40%"></div></div></div><div class="bamt">约 ¥1650</div></div>
+      <div class="brow"><div class="blbl">餐饮（4天 · ¥150/人/天 × 4人）<div class="bbar-bg"><div class="bbar" style="width:55%"></div></div></div><div class="bamt">约 ¥2400</div></div>
+      <div class="brow"><div class="blbl">景点门票<div class="bbar-bg"><div class="bbar" style="width:18%"></div></div></div><div class="bamt">¥300–500</div></div>
+      <div class="brow"><div class="blbl">特产采购<div class="bbar-bg"><div class="bbar" style="width:16%"></div></div></div><div class="bamt">¥300–600</div></div>
+      <div class="brow tot"><div class="blbl">每组家庭合计（4人）</div><div class="bamt">¥5100–5750</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════ PACKING ═══════════════════════════════ -->
+<section id="packing" style="padding-top:0">
+  <div class="wrap">
+    <p class="sec-label rv">Packing List · 行李清单</p>
+    <h2 class="rv">出发前准备</h2>
+    <p class="sec-sub rv">亲子海滩出行专用清单</p>
+
+    <div class="pk-grid">
+      <div class="pk rv">
+        <h4>证件类</h4>
+        <ul class="pk">
+          <li>身份证（每位大人）</li>
+          <li>幼儿户口本 / 儿童身份证</li>
+          <li>驾驶证 + 行驶证</li>
+          <li>ETC（确认余额）</li>
+        </ul>
+      </div>
+      <div class="pk rv rv-d1">
+        <h4>防晒护肤</h4>
+        <ul class="pk">
+          <li>防晒霜 SPF50+ PA++++ × 2</li>
+          <li>儿童专用防晒（分开带）</li>
+          <li>宽檐遮阳帽（大人小孩各一）</li>
+          <li>防晒衣 × 1</li>
+          <li>晒后芦荟凝胶</li>
+          <li>防晒唇膏</li>
+        </ul>
+      </div>
+      <div class="pk rv rv-d1">
+        <h4>衣物（4天）</h4>
+        <ul class="pk">
+          <li>透气短袖 × 4套</li>
+          <li>泳衣 × 2套（备用）</li>
+          <li>沙滩凉鞋</li>
+          <li>运动鞋</li>
+          <li>薄外套（空调 / 夜间）</li>
+          <li>儿童多备 2 套换洗</li>
+        </ul>
+      </div>
+      <div class="pk rv rv-d2">
+        <h4>亲子专用</h4>
+        <ul class="pk">
+          <li>儿童沙滩玩具套装</li>
+          <li>游泳圈 / 浮板</li>
+          <li>儿童硬底防水沙滩鞋</li>
+          <li>防水手机袋</li>
+          <li>儿童零食（海苔、饼干）</li>
+          <li>小布袋（装贝壳宝贝）</li>
+        </ul>
+      </div>
+      <div class="pk rv rv-d2">
+        <h4>药品急救</h4>
+        <ul class="pk">
+          <li>退烧药（布洛芬混悬液）</li>
+          <li>腹泻药（思密达）</li>
+          <li>晕车药（出发前30分钟）</li>
+          <li>防蚊液（派卡瑞丁成分）</li>
+          <li>创可贴 × 多个</li>
+          <li>藿香正气水（防中暑）</li>
+          <li>儿童抗过敏药（备用）</li>
+        </ul>
+      </div>
+      <div class="pk rv rv-d3">
+        <h4>数码 / 车内</h4>
+        <ul class="pk">
+          <li>充电宝 × 2（大容量）</li>
+          <li>手机充电线备用</li>
+          <li>行车记录仪（确认正常）</li>
+          <li>湿巾 × 大量</li>
+          <li>儿童车载耳机 + 音频故事</li>
+          <li>垃圾袋</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════ FOOTER ═══════════════════════════════ -->
+<footer>
+  <p>汕尾·亲子自驾 4天3夜 · 2026年五一 · 深圳出发 · 5组家庭</p>
+  <p style="margin-top:8px">景区门票以现场公示为准 · 高德/飞猪链接在浏览器中打开 · 出行前再次确认景区开放状态</p>
+</footer>
+
+<!-- ═══════════════════════════════ JS ═══════════════════════════════ -->
+<script>
+/* ── Scroll reveal ── */
+const obs = new IntersectionObserver(es => {
+  es.forEach(e => { if(e.isIntersecting) { e.target.classList.add('vis'); obs.unobserve(e.target); } });
+}, { threshold: 0.08 });
+document.querySelectorAll('.rv').forEach(el => obs.observe(el));
+
+/* ── Nav active + progress ── */
+const sections = ['overview','day1','day2','day3','day4','food','hotels','checklist','budget','packing'];
+const pills = document.querySelectorAll('.npill');
+const bar = document.getElementById('nav-bar');
+function updateNav() {
+  const scrolled = window.scrollY;
+  const total = document.body.scrollHeight - window.innerHeight;
+  bar.style.width = Math.min(100, scrolled / total * 100) + '%';
+  let cur = 0;
+  sections.forEach((id, i) => {
+    const el = document.getElementById(id);
+    if(el && el.getBoundingClientRect().top < 120) cur = i;
+  });
+  pills.forEach((p,i) => p.classList.toggle('on', i === cur));
+}
+window.addEventListener('scroll', updateNav, { passive: true });
+
+function goto(id) {
+  const el = document.getElementById(id);
+  if(el) { const y = el.getBoundingClientRect().top + window.scrollY - 60; window.scrollTo({top:y,behavior:'smooth'}); }
+}
+
+/* ── Kids corner toggle ── */
+function toggleKids(hd) {
+  const c = hd.closest('.kids');
+  c.classList.toggle('open');
+}
+
+/* ── Checklist ── */
+const CL_KEY = 'shanwei-cl-v2';
+const cats = [
+  { title: '🐚 自然探索', items: [
+    { text:'在沙滩找到 5 种不同颜色的贝壳', where:'DAY2 · 金町湾' },
+    { text:'在海边捡一块好看的石头', where:'DAY2 · 红海湾' },
+    { text:'在游船上认出一种水鸟名字', where:'DAY3 · 品清湖' },
+    { text:'找到 3 种不同形状的叶子', where:'DAY3 · 海丰故居庭院' },
+    { text:'看到渔船并数出总数', where:'DAY1 · 凤山广场' },
+  ]},
+  { title: '🏖️ 海滩勇士', items: [
+    { text:'和家人合力建了一座沙堡', where:'DAY2 · 金町湾' },
+    { text:'在浅水区站稳了浪打来的那一刻', where:'DAY2 · 金町湾' },
+    { text:'看了风筝冲浪并说出一句感受', where:'DAY2 · 遮浪' },
+    { text:'防晒霜全天按时补涂，没被晒伤', where:'DAY2 全天' },
+  ]},
+  { title: '🍜 美食挑战', items: [
+    { text:'吃到了从没吃过的一种粿', where:'DAY1 · 夜市' },
+    { text:'自己花钱买了一样小吃', where:'DAY1 · 二马路' },
+    { text:'说出了一道海鲜的名字', where:'DAY2 · 海鲜排档' },
+    { text:'尝试了菜茶（哪怕只喝一口）', where:'DAY3 · 海丰' },
+  ]},
+  { title: '📚 小小历史家（小学生）', items: [
+    { text:'在红宫红场回答了一个历史问题', where:'DAY3 · 海丰' },
+    { text:'知道了彭湃是做什么的', where:'DAY3 · 彭湃故居' },
+    { text:'给家人讲了一件汕尾的历史小知识', where:'DAY3' },
+  ]},
+  { title: '👨‍👩‍👧 旅行大任务', items: [
+    { text:'全程坐车系好安全带', where:'全程' },
+    { text:'帮大人拍了一张不糊的风景照', where:'任意景点' },
+    { text:'对爸爸妈妈说出一句旅行感受', where:'DAY4 返程' },
+  ]},
+];
+
+let saved = {};
+try { saved = JSON.parse(localStorage.getItem(CL_KEY)||'{}'); } catch(e){}
+
+const root = document.getElementById('cl-root');
+let total = 0, checked = 0;
+
+cats.forEach((cat, ci) => {
+  const box = document.createElement('div');
+  box.className = 'cl-cat rv';
+  const hd = document.createElement('div');
+  hd.className = 'cl-cat-hd';
+  hd.textContent = cat.title;
+  box.appendChild(hd);
+  const body = document.createElement('div');
+  body.className = 'cl-items';
+  cat.items.forEach((item, ii) => {
+    total++;
+    const id = `${ci}-${ii}`;
+    const row = document.createElement('div');
+    row.className = 'cl-item' + (saved[id] ? ' chk' : '');
+    row.innerHTML = `<div class="cl-cb"></div><div><div class="cl-txt">${item.text}</div><div class="cl-loc">${item.where}</div></div>`;
+    row.addEventListener('click', () => {
+      row.classList.toggle('chk');
+      saved[id] = row.classList.contains('chk');
+      localStorage.setItem(CL_KEY, JSON.stringify(saved));
+      updateScore();
+    });
+    body.appendChild(row);
+    if(saved[id]) checked++;
+  });
+  box.appendChild(body);
+  root.appendChild(box);
+  obs.observe(box);
+});
+
+function updateScore() {
+  checked = document.querySelectorAll('.cl-item.chk').length;
+  document.getElementById('star-num').textContent = checked;
+  document.getElementById('prog-bar').style.width = (checked/total*100)+'%';
+  document.getElementById('prog-lbl').textContent = `${checked} / ${total} 项已完成`;
+  const medals = [
+    [0,'继续加油，探险刚开始！'],
+    [5,'初级探险家，继续冲！'],
+    [10,'中级探险家，快接近勋章了！'],
+    [15,'🎖️ 汕尾小小探险家勋章达成！'],
+    [18,'⭐ 超级探险家！满星达成！'],
+  ];
+  let m = medals[0][1];
+  for(const [n,t] of medals) { if(checked >= n) m = t; }
+  document.getElementById('medal-txt').textContent = m;
+}
+updateScore();
+</script>
+</body>
+</html>
